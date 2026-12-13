@@ -39,7 +39,9 @@ class WorkflowError(Exception):
 
 
 def demo_reports() -> list[dict]:
-    return json.loads(resources.files("mavryx.data").joinpath("demo_reports.json").read_text())["reports"]
+    return json.loads(
+        resources.files("mavryx.data").joinpath("demo_reports.json").read_text(encoding="utf-8")
+    )["reports"]
 
 
 class Service:

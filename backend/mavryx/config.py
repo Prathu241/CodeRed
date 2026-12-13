@@ -10,7 +10,7 @@ from pathlib import Path
 def _load_dotenv() -> None:
     for candidate in (Path.cwd() / ".env", Path(__file__).resolve().parents[2] / ".env"):
         if candidate.is_file():
-            for line in candidate.read_text().splitlines():
+            for line in candidate.read_text(encoding="utf-8").splitlines():
                 line = line.strip()
                 if line and not line.startswith("#") and "=" in line:
                     k, v = line.split("=", 1)

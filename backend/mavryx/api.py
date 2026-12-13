@@ -237,7 +237,7 @@ def create_app(service: Service | None = None) -> FastAPI:
         f = RESULTS / "benchmark.json"
         if not f.is_file():
             return {"available": False, "how": "make benchmark"}
-        return {"available": True, **json.loads(f.read_text())}
+        return {"available": True, **json.loads(f.read_text(encoding="utf-8"))}
 
     if STATIC.is_dir() and (STATIC / "index.html").is_file():
         app.mount("/assets", StaticFiles(directory=STATIC / "assets"), name="assets")

@@ -296,7 +296,9 @@ def run_checker_mutations() -> dict:
 # ---------------------------------------------------------------- extraction
 
 def run_extraction(models: list[str]) -> dict:
-    data = json.loads(resources.files("mavryx.data").joinpath("labeled_reports.json").read_text())["reports"]
+    data = json.loads(
+        resources.files("mavryx.data").joinpath("labeled_reports.json").read_text(encoding="utf-8")
+    )["reports"]
     scn = base_drill()
     texts, gold = [r["text"] for r in data], [r["gold"] for r in data]
     t0 = time.perf_counter()
@@ -501,14 +503,16 @@ def main(argv=None):
     }
     prev = a.out / "benchmark.json"
     if not a.agnes and prev.exists():  # keep the last measured Agnes runs rather than silently dropping them
-        old = json.loads(prev.read_text()).get("extraction", {})
+        old = json.loads(prev.read_text(encoding="utf-8")).get("extraction", {})
         if old.get("agnes_runs") and old.get("reports") == res["extraction"]["reports"]:
             res["extraction"]["agnes_runs"], res["extraction"]["agnes"] = old["agnes_runs"], old["agnes"]
-            res["extraction"]["agnes_from_previous_run"] = json.loads(prev.read_text()).get("generated_at")
+            res["extraction"]["agnes_from_previous_run"] = json.loads(
+                prev.read_text(encoding="utf-8")
+            ).get("generated_at")
     res["wall_seconds"] = round(time.perf_counter() - t0, 1)
     a.out.mkdir(parents=True, exist_ok=True)
-    (a.out / "benchmark.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
-    (a.out / "BENCHMARK.md").write_text(to_markdown(res))
+    (a.out / "benchmark.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    (a.out / "BENCHMARK.md").write_text(to_markdown(res), encoding="utf-8")
     print(to_markdown(res))
 
 
